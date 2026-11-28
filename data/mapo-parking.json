@@ -1,0 +1,647 @@
+{
+  "sources": {
+    "dataset": "https://www.data.go.kr/data/15012896/standard.do",
+    "operator": "https://www.mfmc.or.kr/view/park/menu1_2.php"
+  },
+  "checkedOn": "2026-11-29",
+  "records": [
+    {
+      "id": "113-1-000005",
+      "name": "당인",
+      "address": "서울특별시 마포구 독막로6길43",
+      "district": "마포구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          660,
+          1320
+        ],
+        "saturday": [
+          660,
+          1320
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [
+        "holiday"
+      ],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 300,
+        "extraMinutes": 5,
+        "extraFeeWon": 300,
+        "rounding": "exact"
+      },
+      "spaces": 29,
+      "referenceDate": "2026-10-24",
+      "notes": []
+    },
+    {
+      "id": "113-1-000006",
+      "name": "합정",
+      "address": "서울특별시 마포구 양화로6길17",
+      "district": "마포구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          660,
+          1320
+        ],
+        "saturday": [
+          660,
+          1320
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [
+        "holiday"
+      ],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 500,
+        "extraMinutes": 5,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 31,
+      "referenceDate": "2026-10-24",
+      "notes": []
+    },
+    {
+      "id": "113-1-000007",
+      "name": "동교",
+      "address": "서울특별시 마포구 와우산로29길12",
+      "district": "마포구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          660,
+          1320
+        ],
+        "saturday": [
+          660,
+          1320
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [
+        "holiday"
+      ],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 500,
+        "extraMinutes": 5,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 46,
+      "referenceDate": "2026-10-24",
+      "notes": []
+    },
+    {
+      "id": "113-1-000008",
+      "name": "새물결",
+      "address": "서울특별시 마포구 양화로18길3",
+      "district": "마포구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          660,
+          1320
+        ],
+        "saturday": [
+          660,
+          1320
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [
+        "holiday"
+      ],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 500,
+        "extraMinutes": 5,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 16,
+      "referenceDate": "2026-10-24",
+      "notes": []
+    },
+    {
+      "id": "113-1-000010",
+      "name": "신촌",
+      "address": "서울특별시 마포구 신촌로84",
+      "district": "마포구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          660,
+          1320
+        ],
+        "saturday": [
+          660,
+          1320
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [
+        "holiday"
+      ],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 500,
+        "extraMinutes": 5,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 15,
+      "referenceDate": "2026-10-24",
+      "notes": []
+    },
+    {
+      "id": "113-1-000013",
+      "name": "아현시장",
+      "address": "서울특별시 마포구 굴레방로7길 20",
+      "district": "마포구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact"
+      },
+      "spaces": 21,
+      "referenceDate": "2026-10-24",
+      "notes": []
+    },
+    {
+      "id": "113-2-000001",
+      "name": "망원 노외",
+      "address": "서울특별시 마포구 월드컵로131",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact"
+      },
+      "spaces": 21,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000002",
+      "name": "신촌 노외",
+      "address": "서울특별시 마포구 노고산동49-64",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 400,
+        "extraMinutes": 5,
+        "extraFeeWon": 400,
+        "rounding": "exact"
+      },
+      "spaces": 24,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000003",
+      "name": "신수 노외",
+      "address": "서울특별시 마포구 토정로14길 13",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 15,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000007",
+      "name": "상암1주차장",
+      "address": "서울특별시 마포구 성암로197",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 212,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000008",
+      "name": "양화진",
+      "address": "서울특별시 마포구 토정로2",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 124,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000009",
+      "name": "염리",
+      "address": "서울특별시 마포구 큰우물로61",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 250,
+        "extraMinutes": 5,
+        "extraFeeWon": 250,
+        "rounding": "exact"
+      },
+      "spaces": 135,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000011",
+      "name": "망원1-2",
+      "address": "서울특별시 마포구 포은로6길10",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 300,
+        "extraMinutes": 5,
+        "extraFeeWon": 300,
+        "rounding": "exact"
+      },
+      "spaces": 149,
+      "referenceDate": "2026-10-24",
+      "notes": []
+    },
+    {
+      "id": "113-2-000012",
+      "name": "도화",
+      "address": "서울특별시 마포구 도화길37",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 250,
+        "extraMinutes": 5,
+        "extraFeeWon": 250,
+        "rounding": "exact"
+      },
+      "spaces": 63,
+      "referenceDate": "2026-10-24",
+      "notes": []
+    },
+    {
+      "id": "113-2-000013",
+      "name": "중앙도서관",
+      "address": "서울특별시 마포구 성산로128",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 192,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000014",
+      "name": "대흥",
+      "address": "서울특별시 마포구 대흥로 191",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 250,
+        "extraMinutes": 5,
+        "extraFeeWon": 250,
+        "rounding": "exact"
+      },
+      "spaces": 19,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000015",
+      "name": "망원나들목 A동",
+      "address": "서울특별시 마포구 동교로1길39",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 63,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000016",
+      "name": "소금나루도서관",
+      "address": "서울특별시 마포구 숭문길 72",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 111,
+      "referenceDate": "2026-10-24",
+      "notes": [
+        "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
+      ]
+    },
+    {
+      "id": "113-2-000017",
+      "name": "아현시민",
+      "address": "서울특별시 마포구 신촌로28길29",
+      "district": "마포구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 131,
+      "referenceDate": "2026-10-24",
+      "notes": []
+    }
+  ]
+}
