@@ -16,7 +16,7 @@
 | 서버 | Next.js Route Handler | `POST /api/compare`에서 입력 검증, 후보 선정, 요금 계산, Gemini 호출 |
 | 데이터 | 공공데이터포털의 전국주차장정보표준데이터와 정규화된 로컬 JSON | 운영시간·기본요금·추가요금 등 비교 근거 제공 |
 | AI | `@google/genai`, Gemini Interactions API, JSON Schema | 비교 요약과 근거 필드 반환 |
-| 배포 | 개인 GitHub 비공개 저장소, Vercel Hobby 기본 배포 주소 | 화면과 API를 같은 배포에 연결 |
+| 배포 | 개인 GitHub 공개 저장소, Vercel Hobby 기본 배포 주소 | 화면과 API를 같은 배포에 연결 |
 
 Re:History Mini에서 검증한 화면과 `POST /api/compare` 구성을 사용한다. 앱 하나에서 UI와 서버를 실행하며, 첫 버전의 읽기 전용 데이터는 앱에 포함한다. 로컬은 `.env.local`, 배포는 Vercel 프로젝트의 서버 환경변수에 Gemini 키를 설정한다. [Next.js Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers) · [Next.js 환경변수](https://nextjs.org/docs/app/guides/environment-variables)
 
@@ -127,7 +127,7 @@ AI 분석은 후보가 두 곳일 때 최대 한 번 호출한다. 키가 없거
 - **Gemini**는 결제 계정을 연결하지 않은 Free Tier 프로젝트에서 `gemini-3.5-flash-lite`를 사용한다. 배포 전에 AI Studio에서 해당 프로젝트의 모델 사용 가능 여부와 한도를 확인한다. 무료 한도에 도달하면 요약 없이 비교표를 제공한다. [Gemini 요금](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite)
 - **Vercel**은 개인·비상업용 Hobby와 기본 배포 주소를 사용한다. 앱에 포함된 JSON으로 첫 배포를 운영한다. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Hobby 이용 조건](https://vercel.com/legal/terms#4-hobby-plan)
 
-배포 시 비공개 GitHub 저장소를 Vercel에 연결하고 `GEMINI_API_KEY`, `GEMINI_MODEL`을 서버 환경변수로 등록한다. 데이터와 키를 바꾼 뒤에는 배포 주소에서 대표 질문과 요약 실패 경우를 다시 확인한다. 유료 플랜과 유료 API 연동은 이번 배포 범위 밖이다.
+GitHub의 `main` 브랜치를 Vercel에 연결하고 `GEMINI_API_KEY`, `GEMINI_MODEL`을 서버 환경변수로 등록한다. 데이터와 키를 바꾼 뒤에는 배포 주소에서 대표 질문과 요약 실패 경우를 다시 확인한다. 유료 플랜과 유료 API 연동은 이번 배포 범위 밖이다.
 
 ## 10. 첫 배포 이후 확장
 

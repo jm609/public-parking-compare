@@ -1,6 +1,6 @@
 # 마포 주차 비교
 
-마포구 공영주차장 중 선택한 시간에 이용할 수 있는 후보를 찾고, 예상 시간제 요금과 운영시간을 나란히 보여주는 Next.js 앱입니다. [구현 계획](plan.md)
+마포구 공영주차장 중 선택한 시간에 이용할 수 있는 후보를 찾고, 예상 시간제 요금과 운영시간을 나란히 보여주는 Next.js 앱입니다. [서비스](https://public-parking-compare.vercel.app/) · [구현 계획](plan.md)
 
 ## 로컬 실행
 
@@ -24,3 +24,5 @@ npm test
 npm run typecheck
 npm run build
 ```
+
+화면에는 [Wanted Sans](https://github.com/wanteddev/wanted-sans)와 서울의 야간 주차 풍경을 바탕으로 생성한 배경 이미지를 사용합니다. 글꼴 라이선스는 [OFL 표기](app/fonts/OFL-WantedSans.txt)에서 확인할 수 있습니다. 기기에서 동작 줄이기를 켜면 스크롤과 전환 애니메이션이 줄어듭니다.

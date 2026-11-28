@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import Image from "next/image";
+import { useRef, useState, type FormEvent } from "react";
 import { dayLabels, example, formatTime, type Candidate, type Comparison, type Conditions, type Evidence, type EvidenceField } from "../lib/parking.ts";
 
 const money = new Intl.NumberFormat("ko-KR");
@@ -14,13 +15,16 @@ function fieldId({ parkingId, field }: Evidence) {
   return `${parkingId}-${field}`;
 }
 
-function ParkingCard({ lot, letter, selected }: { lot: Candidate; letter: string; selected: string | null }) {
+function ParkingResult({ lot, letter, selected }: { lot: Candidate; letter: string; selected: string | null }) {
   const id = (field: EvidenceField) => fieldId({ parkingId: lot.id, field });
   return (
-    <article className="result-card" aria-labelledby={`${lot.id}-title`}>
-      <div className="card-heading">
-        <span className="letter" aria-hidden="true">{letter}</span>
-        <div><h3 id={`${lot.id}-title`}>{lot.name} 공영주차장</h3><p>{lot.address}</p></div>
+    <article className="result-lot" aria-labelledby={`${lot.id}-title`}>
+      <div className="lot-heading">
+        <span className="letter">{letter}</span>
+        <div>
+          <h3 id={`${lot.id}-title`}>{lot.name} 공영주차장</h3>
+          <p>{lot.address}</p>
+        </div>
       </div>
       <dl>
         <div id={id("estimatedFeeWon")} data-selected={selected === id("estimatedFeeWon")} tabIndex={-1} className="price">
@@ -51,12 +55,15 @@ export default function ParkingWorkspace({ initial, sources, checkedOn }: {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
 
   async function compare(next: Conditions) {
     setPending(true);
     setError("");
     setResult(null);
     setSelected(null);
+    resultHeading.current?.focus({ preventScroll: true });
+    resultHeading.current?.scrollIntoView({ block: "start" });
     try {
       const response = await fetch("/api/compare", {
         method: "POST",
@@ -91,53 +98,64 @@ export default function ParkingWorkspace({ initial, sources, checkedOn }: {
 
   return (
     <>
-      <header className="site-header"><div className="shell brand">마포 주차 비교</div></header>
-      <main className="shell">
+      <header className="site-header" id="top">
+        <div className="shell site-nav">
+          <a className="brand" href="#top"><span aria-hidden="true">P</span>마포 주차 비교</a>
+          <nav aria-label="페이지 바로가기">
+            <a href="#result-title">비교 결과</a>
+            <a href="#sources">데이터 출처</a>
+          </nav>
+        </div>
+      </header>
+      <main>
         <section className="search" aria-labelledby="page-title">
-          <div>
-            <h1 id="page-title">어디에 주차할까요?</h1>
-            <p>이용 시간을 정하면 마포구 공영주차장 두 곳의 운영시간과 예상 요금을 비교해요.</p>
+          <div className="hero-visual">
+            <Image className="hero-photo" src="/mapo-parking-night.webp" alt="" fill sizes="100vw" preload unoptimized />
+            <div className="shell hero-copy">
+              <h1 id="page-title"><span>마포에서</span><span>어디에 주차할까요?</span></h1>
+              <p>요일과 시간을 고르면 공영주차장 두 곳의<br className="hero-break" /> 예상 요금과 운영시간을 비교해요.</p>
+            </div>
           </div>
-          <form onSubmit={submit}>
+          <form className="shell search-form" onSubmit={submit}>
             <div className="form-grid">
               <div className="form-field"><span>지역</span><p>서울 마포구</p></div>
-              <label>요일<select value={conditions.dayType} disabled={pending} onChange={event => setConditions({ ...conditions, dayType: event.target.value as Conditions["dayType"] })}>
+              <label><span>요일</span><select value={conditions.dayType} disabled={pending} onChange={event => setConditions({ ...conditions, dayType: event.target.value as Conditions["dayType"] })}>
                 {Object.entries(dayLabels).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
               </select></label>
-              <label>시작 시각<input type="time" required value={conditions.arrivalTime} disabled={pending} onChange={event => setConditions({ ...conditions, arrivalTime: event.target.value })} /></label>
-              <label>이용 시간 (분)<input type="number" min={5} max={1440} step={5} required value={conditions.durationMinutes || ""} disabled={pending} onChange={event => setConditions({ ...conditions, durationMinutes: Number(event.target.value) })} /></label>
+              <label><span>시작 시각</span><input type="time" required value={conditions.arrivalTime} disabled={pending} onChange={event => setConditions({ ...conditions, arrivalTime: event.target.value })} /></label>
+              <label><span>이용 시간 (분)</span><input type="number" min={5} max={1440} step={5} required value={conditions.durationMinutes || ""} disabled={pending} onChange={event => setConditions({ ...conditions, durationMinutes: Number(event.target.value) })} /></label>
+              <button className="submit" type="submit" disabled={pending}>{pending ? "비교 중…" : "주차장 비교"}<span className="arrow" aria-hidden="true" /></button>
             </div>
-            <div className="actions">
-              <button className="submit" type="submit" disabled={pending}>{pending ? "비교 중…" : "주차장 비교"}</button>
-              <button className="preset" type="button" disabled={pending} onClick={() => { setConditions(example); void compare(example); }}>토요일 2시간 예시</button>
-            </div>
+            <button className="preset" type="button" disabled={pending} onClick={() => { setConditions(example); void compare(example); }}>토요일 2시간 예시</button>
           </form>
         </section>
 
-        <section className="result" aria-labelledby="result-title" aria-busy={pending}>
+        <section className="shell result" aria-labelledby="result-title">
           <div className="result-heading">
-            <h2 id="result-title">비교 결과</h2>
-            {result && <p>{dayLabels[result.conditions.dayType]} {result.conditions.arrivalTime}부터 {result.conditions.durationMinutes}분 · {result.matches}곳 일치</p>}
+            <h2 id="result-title" ref={resultHeading} tabIndex={-1}>비교 결과</h2>
+            {result && <p>{dayLabels[result.conditions.dayType]} {result.conditions.arrivalTime}부터 {result.conditions.durationMinutes}분 <span>· {result.matches}곳 일치</span></p>}
           </div>
-          {pending && <p className="notice" role="status">운영시간과 요금을 확인하고 있어요.</p>}
+          {pending && <p className="notice loading" role="status">운영시간과 요금을 확인하고 있어요.</p>}
           {error && <p className="notice" role="alert">{error}</p>}
           {result && (
             <>
               {result.candidates.length === 0 && <p className="notice">선택한 시간에 요금을 계산할 수 있는 주차장이 없어요. 시작 시각이나 이용 시간을 바꿔 보세요.</p>}
               {result.candidates.length === 1 && <p className="notice">선택한 조건에 맞는 주차장이 한 곳 있어요.</p>}
-              <div className="cards">
-                {result.candidates.map((lot, index) => <ParkingCard key={lot.id} lot={lot} letter={index === 0 ? "A" : "B"} selected={selected} />)}
-              </div>
+              {result.candidates.length > 0 && <div className="lots">
+                {result.candidates.map((lot, index) => <ParkingResult key={lot.id} lot={lot} letter={index === 0 ? "A" : "B"} selected={selected} />)}
+              </div>}
               {result.analysis.mode === "gemini" && (
                 <section className="analysis" aria-labelledby="analysis-title">
                   <h3 id="analysis-title">Gemini 요약</h3>
-                  <p>{result.analysis.fact.text}</p>
-                  <div className="evidence">
-                    {result.analysis.fact.evidence.map(reference => (
-                      <button type="button" key={fieldId(reference)} aria-pressed={selected === fieldId(reference)} onClick={() => highlight(reference)}>
-                        {result.candidates[0]?.id === reference.parkingId ? "A" : "B"} {fieldLabels[reference.field]}
-                      </button>
-                    ))}
+                  <div className="analysis-content">
+                    <p>{result.analysis.fact.text}</p>
+                    <div className="evidence">
+                      {result.analysis.fact.evidence.map(reference => (
+                        <button type="button" key={fieldId(reference)} aria-controls={fieldId(reference)} aria-pressed={selected === fieldId(reference)} onClick={() => highlight(reference)}>
+                          {result.candidates[0]?.id === reference.parkingId ? "A" : "B"} {fieldLabels[reference.field]}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </section>
               )}
@@ -150,9 +168,9 @@ export default function ParkingWorkspace({ initial, sources, checkedOn }: {
           )}
         </section>
 
-        <footer>
+        <footer className="shell" id="sources">
           <p>승용차 일반 시간제 기준 예상액입니다. 할인과 일일권은 현장 안내를 확인하세요.</p>
-          <p><a href={sources.dataset}>공공데이터포털</a> · <a href={sources.operator}>마포구시설관리공단 요금 안내</a> · 안내 대조 {checkedOn}</p>
+          <div><a href={sources.dataset}>공공데이터포털</a><a href={sources.operator}>마포구시설관리공단 요금 안내</a><span>안내 대조 {checkedOn}</span></div>
         </footer>
       </main>
     </>
