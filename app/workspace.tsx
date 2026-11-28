@@ -5,6 +5,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { dayLabels, example, formatTime, type Candidate, type Comparison, type Conditions, type Evidence, type EvidenceField } from "../lib/parking.ts";
 
 const money = new Intl.NumberFormat("ko-KR");
+const dayTypes = Object.keys(dayLabels) as Conditions["dayType"][];
 const fieldLabels: Record<EvidenceField, string> = {
   estimatedFeeWon: "예상 요금",
   hours: "운영시간",
@@ -56,6 +57,7 @@ export default function ParkingWorkspace({ initial, sources, checkedOn }: {
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
+  const [arrivalHour, arrivalMinute] = conditions.arrivalTime.split(":");
 
   async function compare(next: Conditions) {
     setPending(true);
@@ -85,7 +87,17 @@ export default function ParkingWorkspace({ initial, sources, checkedOn }: {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void compare(conditions);
+    const arrivalTime = formatTime(Number(arrivalHour) * 60 + Number(arrivalMinute));
+    const next = { ...conditions, arrivalTime };
+    setConditions(next);
+    void compare(next);
+  }
+
+  function changeArrival(part: "hour" | "minute", value: string) {
+    setConditions(current => {
+      const [hour, minute] = current.arrivalTime.split(":");
+      return { ...current, arrivalTime: part === "hour" ? `${value}:${minute}` : `${hour}:${value}` };
+    });
   }
 
   function highlight(reference: Evidence) {
@@ -119,10 +131,28 @@ export default function ParkingWorkspace({ initial, sources, checkedOn }: {
           <form className="shell search-form" onSubmit={submit}>
             <div className="form-grid">
               <div className="form-field"><span>지역</span><p>서울 마포구</p></div>
-              <label><span>요일</span><select value={conditions.dayType} disabled={pending} onChange={event => setConditions({ ...conditions, dayType: event.target.value as Conditions["dayType"] })}>
-                {Object.entries(dayLabels).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
-              </select></label>
-              <label><span>시작 시각</span><input type="time" required value={conditions.arrivalTime} disabled={pending} onChange={event => setConditions({ ...conditions, arrivalTime: event.target.value })} /></label>
+              <div className="condition-field day-field" role="group" aria-labelledby="day-label">
+                <span className="condition-label" id="day-label">요일</span>
+                <div className="day-options">
+                  {dayTypes.map(day => (
+                    <label key={day}>
+                      <input className="sr-only" type="radio" name="parking-day" value={day} checked={conditions.dayType === day} disabled={pending}
+                        onChange={() => setConditions(current => ({ ...current, dayType: day }))} />
+                      <span>{dayLabels[day]}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <div className="condition-field time-field" role="group" aria-labelledby="arrival-label">
+                <span className="condition-label" id="arrival-label">시작 시각</span>
+                <div className="time-pair">
+                  <input type="number" aria-label="시작 시각 시" inputMode="numeric" min={0} max={23} required placeholder="00"
+                    value={arrivalHour} disabled={pending} onChange={event => changeArrival("hour", event.target.value)} />
+                  <span aria-hidden="true">:</span>
+                  <input type="number" aria-label="시작 시각 분" inputMode="numeric" min={0} max={59} required placeholder="00"
+                    value={arrivalMinute} disabled={pending} onChange={event => changeArrival("minute", event.target.value)} />
+                </div>
+              </div>
               <label><span>이용 시간 (분)</span><input type="number" min={5} max={1440} step={5} required value={conditions.durationMinutes || ""} disabled={pending} onChange={event => setConditions({ ...conditions, durationMinutes: Number(event.target.value) })} /></label>
               <button className="submit" type="submit" disabled={pending}>{pending ? "비교 중…" : "주차장 비교"}<span className="arrow" aria-hidden="true" /></button>
             </div>

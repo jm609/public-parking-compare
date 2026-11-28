@@ -85,19 +85,45 @@ button:disabled { cursor: wait; }
   align-items: stretch; padding: 8px; border: 1px solid var(--line); border-radius: 9px;
   background: var(--surface); box-shadow: 0 12px 32px #0004;
 }
-.form-grid label, .form-field { min-width: 0; padding: 4px 16px 4px 18px; }
-.form-grid label { border-inline-start: 1px solid var(--line); }
-.form-grid label > span, .form-field > span {
+.form-grid > label, .form-field, .condition-field { min-width: 0; padding: 4px 16px 4px 18px; }
+.form-grid > label, .condition-field { border-inline-start: 1px solid var(--line); }
+.form-grid > label > span, .form-field > span, .condition-label {
   display: block; margin-inline-start: 7px; color: var(--muted); font-size: 13px; font-weight: 650;
 }
-.form-grid input, .form-grid select, .form-field p {
+.form-grid > label input, .form-field p {
   display: block; width: 100%; min-width: 0; min-height: 43px; padding: 4px 7px;
   border-radius: 4px; color: var(--text); font-size: 18px; font-weight: 730; font-variant-numeric: tabular-nums;
 }
 .form-field p { display: flex; align-items: center; }
-.form-grid input:hover, .form-grid select:hover { background: #252e30; }
-.form-grid input:disabled, .form-grid select:disabled { color: var(--muted); }
-.form-grid input[type="time"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .85; }
+.form-grid > label input:hover { background: #252e30; }
+.form-grid > label input:disabled { color: var(--muted); }
+.day-options, .time-pair {
+  display: grid; min-height: 43px; margin-top: 2px; padding: 3px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--base);
+}
+.day-options { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 3fr)); gap: 2px; }
+.day-options label { position: relative; min-width: 0; }
+.day-options span {
+  display: grid; place-items: center; min-height: 34px; border-radius: 3px;
+  color: var(--muted); font-size: clamp(11px, 1.35vw, 14px); font-weight: 700; white-space: nowrap;
+  transition: color 150ms ease, background 150ms ease;
+}
+.day-options input:not(:disabled) + span { cursor: pointer; }
+.day-options label:hover input:not(:disabled):not(:checked) + span { color: var(--text); background: var(--surface); }
+.day-options input:checked + span { color: var(--accent-ink); background: var(--accent); }
+.day-options input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.day-options:has(input:disabled), .time-pair:has(input:disabled) { opacity: .65; }
+.time-pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+.time-pair > span { color: var(--muted); font-size: 17px; font-weight: 680; }
+.time-pair input {
+  appearance: textfield; width: 100%; min-width: 0; min-height: 34px;
+  text-align: center; border-radius: 3px; color: var(--text);
+  font-size: 17px; font-weight: 730; font-variant-numeric: tabular-nums;
+}
+.time-pair input:hover:not(:disabled) { background: var(--surface); }
+.time-pair input:focus-visible { background: var(--selected); outline-offset: -1px; }
+.time-pair input::placeholder { color: var(--muted); }
+.time-pair input::-webkit-inner-spin-button, .time-pair input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .submit {
   display: flex; align-items: center; justify-content: center; gap: 14px;
   min-height: 54px; padding: 10px 16px; border-radius: 5px; background: var(--accent);
@@ -193,7 +219,8 @@ footer a { color: var(--text); text-decoration: underline; text-underline-offset
 
 @media (max-width: 870px) {
   .shell { width: calc(100% - 56px); }
-  .form-grid label, .form-field { padding-inline: 7px; }
+  .form-grid > label, .form-field, .condition-field { padding-inline: 7px; }
+  .day-field { padding-inline: 4px; }
   .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(135px, .95fr); }
 }
 @media (max-width: 650px) {
@@ -214,10 +241,11 @@ footer a { color: var(--text); text-decoration: underline; text-underline-offset
   .hero-break { display: none; }
   .search-form { margin-top: -35px; }
   .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 0; }
-  .form-grid label, .form-field { padding-inline: 6px; }
-  .form-grid label:nth-child(3) { border-inline-start: 0; }
-  .form-grid label:nth-child(n + 3) { border-block-start: 1px solid var(--line); padding-block-start: 8px; }
-  .form-grid input, .form-grid select, .form-field p { font-size: 16px; }
+  .form-grid > label, .form-field, .condition-field { padding-inline: 6px; }
+  .time-field { border-inline-start: 0; }
+  .time-field, .form-grid > label { border-block-start: 1px solid var(--line); padding-block-start: 8px; }
+  .form-grid > label input, .form-field p { font-size: 16px; }
+  .day-options span { font-size: 12px; }
   .submit { grid-column: 1 / -1; margin-top: 4px; min-height: 48px; }
   .result { margin-top: 18px; }
   .result-heading { padding-bottom: 12px; }
@@ -230,4 +258,5 @@ footer a { color: var(--text); text-decoration: underline; text-underline-offset
   html { scroll-behavior: auto; }
   .hero-copy h1 span, .result-lot, .loading::after, .result-lot dl > div[data-selected="true"]::after { animation: none; }
   .submit, .arrow, .result-lot dl > div { transition: none; }
+  .day-options span { transition: none; }
 }
