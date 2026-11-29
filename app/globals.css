@@ -260,3 +260,85 @@ footer a { color: var(--text); text-decoration: underline; text-underline-offset
   .submit, .arrow, .result-lot dl > div { transition: none; }
   .day-options span { transition: none; }
 }
+
+/* District, destination and map controls */
+.form-grid .district-field { border-inline-start: 0; }
+.form-grid .district-field select {
+  display: block; width: 100%; min-width: 0; min-height: 43px; padding: 4px 7px;
+  border-radius: 4px; color: var(--text); font-size: 18px; font-weight: 730;
+}
+.form-grid .district-field select:hover:not(:disabled) { background: #252e30; }
+.day-options { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 3fr)); }
+.search-extras {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 5px 14px; margin-top: 9px;
+}
+.destination-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.destination-label { color: var(--muted); font-size: 14px; font-weight: 650; }
+.control, .sort-choice select {
+  min-height: 36px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--surface); color: var(--text); font-size: 14px; font-weight: 680;
+}
+.control:hover:not(:disabled), .control[aria-pressed="true"] {
+  border-color: var(--accent); background: var(--selected); color: var(--accent);
+}
+.control:disabled { opacity: .55; cursor: default; }
+.sort-choice select { padding-inline-end: 18px; }
+.as-of a, .option-actions a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.as-of a:hover, .option-actions a:hover { color: var(--accent); }
+
+.parking-explorer { margin-top: 38px; }
+.explorer-heading {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding-bottom: 13px; border-bottom: 1px solid var(--line);
+}
+.explorer-heading h3 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+.explorer-layout { display: grid; gap: 15px; align-items: start; margin-top: 12px; }
+.explorer-layout[data-map="true"] { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.map-wrap { min-width: 0; }
+.parking-map {
+  isolation: isolate; width: 100%; height: 410px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--surface); color-scheme: light;
+}
+.parking-map.map-picking, .parking-map.map-picking .leaflet-grab { cursor: crosshair; }
+.parking-map .leaflet-control-attribution { max-width: 100%; white-space: normal; }
+.map-status { padding-top: 8px; color: var(--muted); font-size: 14px; }
+.parking-pin {
+  display: grid; place-items: center; border: 2px solid white; border-radius: 8px;
+  background: #192321; color: white; font-size: 17px; font-weight: 850;
+  box-shadow: 0 2px 8px #0005;
+}
+.parking-pin-active { border-color: #172210; background: var(--accent); color: var(--accent-ink); }
+.parking-pin button { display: grid; width: 100%; height: 100%; place-items: center; border-radius: 4px; }
+
+.option-panel { min-width: 0; }
+.parking-options { max-height: 355px; overflow-y: auto; }
+.parking-options li {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 9px; min-width: 0; padding: 10px; border-bottom: 1px solid var(--line);
+}
+.parking-options li[data-active="true"] { background: var(--selected); }
+.option-info { min-width: 0; display: grid; gap: 2px; text-align: start; }
+.option-info strong { font-weight: 790; }
+.option-info span { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.option-actions { display: grid; justify-items: end; gap: 4px; flex-shrink: 0; }
+.option-actions a { font-size: 12px; }
+.compare-selection { margin-top: 10px; }
+.selection-help { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+@media (max-width: 930px) and (min-width: 651px) {
+  .form-grid { grid-template-columns: minmax(80px, 1fr) minmax(143px, 1.25fr) repeat(2, minmax(75px, 1fr)) minmax(116px, .95fr); }
+  .submit { gap: 8px; padding-inline: 10px; font-size: 15px; }
+}
+@media (max-width: 750px) {
+  .explorer-layout[data-map="true"] { grid-template-columns: minmax(0, 1fr); }
+  .parking-map { height: clamp(260px, 70vw, 390px); }
+}
+@media (max-width: 650px) {
+  .form-grid .district-field { border-block-start: 0; padding-block-start: 4px; }
+  .form-grid .district-field select { font-size: 16px; }
+  .day-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .day-options span { min-height: 25px; }
+  .destination-label { flex-basis: 100%; }
+  .parking-options li { padding-inline: 4px; }
+}

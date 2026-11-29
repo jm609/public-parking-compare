@@ -4,6 +4,7 @@
     "operator": "https://www.mfmc.or.kr/view/park/menu1_2.php"
   },
   "checkedOn": "2026-11-29",
+  "sourceRows": 31,
   "records": [
     {
       "id": "113-1-000005",
@@ -23,6 +24,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          660,
+          1320
         ]
       },
       "freeDays": [
@@ -37,7 +42,13 @@
       },
       "spaces": 29,
       "referenceDate": "2026-10-24",
-      "notes": []
+      "notes": [],
+      "coordinates": {
+        "lat": 37.546913,
+        "lng": 126.917891
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-1-000006",
@@ -57,6 +68,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          660,
+          1320
         ]
       },
       "freeDays": [
@@ -71,7 +86,13 @@
       },
       "spaces": 31,
       "referenceDate": "2026-10-24",
-      "notes": []
+      "notes": [],
+      "coordinates": {
+        "lat": 37.549009,
+        "lng": 126.915707
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-1-000007",
@@ -91,6 +112,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          660,
+          1320
         ]
       },
       "freeDays": [
@@ -105,7 +130,13 @@
       },
       "spaces": 46,
       "referenceDate": "2026-10-24",
-      "notes": []
+      "notes": [],
+      "coordinates": {
+        "lat": 37.555673,
+        "lng": 126.927542
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-1-000008",
@@ -125,6 +156,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          660,
+          1320
         ]
       },
       "freeDays": [
@@ -139,7 +174,13 @@
       },
       "spaces": 16,
       "referenceDate": "2026-10-24",
-      "notes": []
+      "notes": [],
+      "coordinates": {
+        "lat": 37.556615,
+        "lng": 126.924653
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-1-000010",
@@ -159,6 +200,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          660,
+          1320
         ]
       },
       "freeDays": [
@@ -173,7 +218,13 @@
       },
       "spaces": 15,
       "referenceDate": "2026-10-24",
-      "notes": []
+      "notes": [],
+      "coordinates": {
+        "lat": 37.555194,
+        "lng": 126.934885
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-1-000013",
@@ -193,6 +244,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -205,7 +260,9 @@
       },
       "spaces": 21,
       "referenceDate": "2026-10-24",
-      "notes": []
+      "notes": [],
+      "coordinates": null,
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php"
     },
     {
       "id": "113-2-000001",
@@ -225,6 +282,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -239,7 +300,13 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": {
+        "lat": 37.559687,
+        "lng": 126.906468
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000002",
@@ -259,6 +326,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -273,7 +344,13 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": {
+        "lat": 37.555176,
+        "lng": 126.934677
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000003",
@@ -293,6 +370,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -307,7 +388,9 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": null,
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php"
     },
     {
       "id": "113-2-000007",
@@ -327,6 +410,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -341,7 +428,13 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": {
+        "lat": 37.577296,
+        "lng": 126.897263
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000008",
@@ -361,6 +454,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -375,7 +472,13 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": {
+        "lat": 37.545527,
+        "lng": 126.911139
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000009",
@@ -395,6 +498,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -409,7 +516,13 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": {
+        "lat": 37.541991,
+        "lng": 126.945198
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000011",
@@ -429,6 +542,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -441,7 +558,13 @@
       },
       "spaces": 149,
       "referenceDate": "2026-10-24",
-      "notes": []
+      "notes": [],
+      "coordinates": {
+        "lat": 37.555589,
+        "lng": 126.905591
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000012",
@@ -461,6 +584,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -473,7 +600,13 @@
       },
       "spaces": 63,
       "referenceDate": "2026-10-24",
-      "notes": []
+      "notes": [],
+      "coordinates": {
+        "lat": 37.541524,
+        "lng": 126.949874
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000013",
@@ -493,6 +626,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -507,7 +644,13 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": {
+        "lat": 37.563553,
+        "lng": 126.908958
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000014",
@@ -527,6 +670,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -541,7 +688,13 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": {
+        "lat": 37.55618,
+        "lng": 126.945201
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000015",
@@ -561,6 +714,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -575,7 +732,9 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": null,
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php"
     },
     {
       "id": "113-2-000016",
@@ -595,6 +754,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -609,7 +772,13 @@
       "referenceDate": "2026-10-24",
       "notes": [
         "평일 차량 5부제 적용 여부는 공단 공지를 확인하세요."
-      ]
+      ],
+      "coordinates": {
+        "lat": 37.54952,
+        "lng": 126.946229
+      },
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php",
+      "coordinateSourceUrl": "https://www.mfmc.or.kr/view/park/menu1.php"
     },
     {
       "id": "113-2-000017",
@@ -629,6 +798,10 @@
         "holiday": [
           0,
           1440
+        ],
+        "sunday": [
+          0,
+          1440
         ]
       },
       "freeDays": [],
@@ -641,7 +814,9 @@
       },
       "spaces": 131,
       "referenceDate": "2026-10-24",
-      "notes": []
+      "notes": [],
+      "coordinates": null,
+      "sourceUrl": "https://www.mfmc.or.kr/view/park/menu1_2.php"
     }
   ]
 }

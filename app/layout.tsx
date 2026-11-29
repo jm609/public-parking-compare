@@ -11,8 +11,8 @@ const wantedSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "마포 주차 비교",
-  description: "마포구 공영주차장의 운영시간과 예상 요금을 비교합니다.",
+  title: "서울 공영주차 비교",
+  description: "마포·성북·동대문·종로·중구 공영주차장의 예상 요금과 목적지까지의 거리를 비교합니다.",
 };
 
 export const viewport: Viewport = { themeColor: "#101315" };

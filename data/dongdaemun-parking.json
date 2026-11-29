@@ -1,0 +1,595 @@
+{
+  "sources": {
+    "dataset": "https://www.data.go.kr/data/15012896/standard.do",
+    "operator": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+  },
+  "checkedOn": "2026-11-29",
+  "sourceRows": 21,
+  "records": [
+    {
+      "id": "105-1-000001",
+      "name": "회기역 1번",
+      "address": "서울특별시 동대문구 회기로185",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          900
+        ],
+        "sunday": null,
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 13,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.5900412,
+        "lng": 127.0565123
+      },
+      "notes": [],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    },
+    {
+      "id": "105-1-000002",
+      "name": "회기역 2번",
+      "address": "서울특별시 동대문구 망우로21",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          900
+        ],
+        "sunday": null,
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 47,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.5882912,
+        "lng": 127.0557123
+      },
+      "notes": [],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    },
+    {
+      "id": "105-1-000003",
+      "name": "청량리시장 제3",
+      "address": "서울특별시 동대문구 경동시장로40",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          1140
+        ],
+        "sunday": [
+          540,
+          1140
+        ],
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 1000,
+        "extraMinutes": 10,
+        "extraFeeWon": 1000,
+        "rounding": "exact",
+        "initialFreeMinutes": 10
+      },
+      "spaces": 66,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.58242616,
+        "lng": 127.040656
+      },
+      "notes": [
+        "최초 10분 무료. 법정공휴일은 휴무입니다."
+      ],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx",
+      "closedDays": [
+        "holiday"
+      ]
+    },
+    {
+      "id": "105-1-000004",
+      "name": "청량리시장 제2",
+      "address": "서울특별시 동대문구 경동시장로19-1",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          1140
+        ],
+        "sunday": [
+          540,
+          1140
+        ],
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 1000,
+        "extraMinutes": 10,
+        "extraFeeWon": 1000,
+        "rounding": "exact",
+        "initialFreeMinutes": 10
+      },
+      "spaces": 43,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.5807432,
+        "lng": 127.0403784
+      },
+      "notes": [
+        "최초 10분 무료. 법정공휴일은 휴무입니다."
+      ],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx",
+      "closedDays": [
+        "holiday"
+      ]
+    },
+    {
+      "id": "105-1-000005",
+      "name": "청량리시장 제1",
+      "address": "서울특별시 동대문구 경동시장로 1",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          1140
+        ],
+        "sunday": [
+          540,
+          1140
+        ],
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 1000,
+        "extraMinutes": 10,
+        "extraFeeWon": 1000,
+        "rounding": "exact",
+        "initialFreeMinutes": 10
+      },
+      "spaces": 42,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.57913563,
+        "lng": 127.0409546
+      },
+      "notes": [
+        "최초 10분 무료. 법정공휴일은 휴무입니다."
+      ],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx",
+      "closedDays": [
+        "holiday"
+      ]
+    },
+    {
+      "id": "105-1-000007",
+      "name": "답십리부품상가",
+      "address": "서울특별시 동대문구 황물로 17길13",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          900
+        ],
+        "sunday": null,
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 72,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.56472665,
+        "lng": 127.0586628
+      },
+      "notes": [],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    },
+    {
+      "id": "105-1-000008",
+      "name": "용두동청계",
+      "address": "서울특별시 동대문구 청계천로 5길 47",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          900
+        ],
+        "sunday": null,
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 23,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.57303077,
+        "lng": 127.0275891
+      },
+      "notes": [],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    },
+    {
+      "id": "105-1-000009",
+      "name": "신답고가",
+      "address": "서울특별시 동대문구 고미술로11",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          900
+        ],
+        "sunday": null,
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 22,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.5700305,
+        "lng": 127.0504071
+      },
+      "notes": [],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    },
+    {
+      "id": "105-1-000010",
+      "name": "정릉천변",
+      "address": "서울특별시 동대문구 정릉천동로107",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          900
+        ],
+        "sunday": null,
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 58,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.58191245,
+        "lng": 127.0355354
+      },
+      "notes": [],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    },
+    {
+      "id": "105-1-000011",
+      "name": "신일피혁",
+      "address": "서울특별시 동대문구 장한로12길18",
+      "district": "동대문구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          900
+        ],
+        "sunday": null,
+        "holiday": null
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 17,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.56550691,
+        "lng": 127.0686919
+      },
+      "notes": [],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    },
+    {
+      "id": "105-2-000001",
+      "name": "장안2동",
+      "address": "서울특별시 동대문구 장안동 286-9",
+      "district": "동대문구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": null,
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 130,
+        "extraMinutes": 5,
+        "extraFeeWon": 130,
+        "rounding": "exact"
+      },
+      "spaces": 80,
+      "referenceDate": "2026-05-15",
+      "coordinates": {
+        "lat": 37.57826388,
+        "lng": 127.0706008
+      },
+      "notes": [],
+      "sourceUrl": "https://news.seoul.go.kr/traffic/archives/26877"
+    },
+    {
+      "id": "105-2-000002",
+      "name": "신설동",
+      "address": "서울특별시 동대문구 신설동 114-29",
+      "district": "동대문구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          540,
+          1140
+        ],
+        "saturday": [
+          540,
+          1140
+        ],
+        "sunday": null,
+        "holiday": [
+          540,
+          1140
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 360,
+        "extraMinutes": 5,
+        "extraFeeWon": 360,
+        "rounding": "exact"
+      },
+      "spaces": 79,
+      "referenceDate": "2026-05-15",
+      "coordinates": {
+        "lat": 37.57267066,
+        "lng": 127.0241924
+      },
+      "notes": [],
+      "sourceUrl": "https://news.seoul.go.kr/traffic/archives/26877"
+    },
+    {
+      "id": "105-2-000015",
+      "name": "약령시",
+      "address": "서울특별시 동대문구 약령중앙로 26",
+      "district": "동대문구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact",
+        "initialFreeMinutes": 10
+      },
+      "spaces": 196,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.58060041,
+        "lng": 127.0375862
+      },
+      "notes": [
+        "최초 10분 무료입니다. 시설별 공단 안내의 요금 단위를 적용했습니다."
+      ],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    },
+    {
+      "id": "105-2-000017",
+      "name": "정릉천복개",
+      "address": "서울특별시 동대문구 정릉천동로 83",
+      "district": "동대문구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact",
+        "initialFreeMinutes": 10
+      },
+      "spaces": 143,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.57978654,
+        "lng": 127.0349611
+      },
+      "notes": [
+        "최초 10분 무료입니다. 시설별 공단 안내의 요금 단위를 적용했습니다."
+      ],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    },
+    {
+      "id": "105-2-000018",
+      "name": "용두유수지",
+      "address": "서울특별시 동대문구 청계천로525",
+      "district": "동대문구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 10,
+        "baseFeeWon": 500,
+        "extraMinutes": 10,
+        "extraFeeWon": 500,
+        "rounding": "exact",
+        "initialFreeMinutes": 10
+      },
+      "spaces": 50,
+      "referenceDate": "2026-10-12",
+      "coordinates": {
+        "lat": 37.57197256,
+        "lng": 127.0344246
+      },
+      "notes": [
+        "최초 10분 무료입니다. 시설별 공단 안내의 요금 단위를 적용했습니다."
+      ],
+      "sourceUrl": "https://park.dfmc.kr/ASPX/public_parking/current_situation.aspx"
+    }
+  ]
+}

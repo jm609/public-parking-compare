@@ -5,10 +5,13 @@ import { parkingLots } from "../../../lib/snapshot.ts";
 export async function POST(request: Request) {
   const conditions = parseConditions(await request.json().catch(() => null));
   if (!conditions) {
-    return Response.json({ message: "마포구와 올바른 요일을 선택하고, 같은 날 안에 끝나는 주차 시간을 입력해 주세요." }, { status: 400 });
+    return Response.json({ message: "지원 자치구와 요일을 선택하고 주차 시간과 목적지를 확인해 주세요." }, { status: 400 });
   }
 
   const comparison = compareParking(conditions, parkingLots);
+  if (conditions.parkingIds && comparison.candidates.length !== 2) {
+    return Response.json({ message: "현재 조건에 맞는 주차장 두 곳을 다시 골라 주세요." }, { status: 400 });
+  }
   const result: Comparison = { ...comparison, conditions, analysis: { mode: "not_needed" } };
   const [a, b] = result.candidates;
   if (!a || !b) return Response.json(result);

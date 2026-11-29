@@ -1,0 +1,707 @@
+{
+  "sources": {
+    "dataset": "https://www.data.go.kr/data/15012896/standard.do",
+    "operator": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+  },
+  "checkedOn": "2026-11-29",
+  "sourceRows": 53,
+  "records": [
+    {
+      "id": "101-1-000018",
+      "name": "맑은내길",
+      "address": "서울특별시 중구 신당동 213-10",
+      "district": "중구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 500,
+        "extraMinutes": 5,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 17,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.56921034,
+        "lng": 127.0121361
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-1-000019",
+      "name": "남평화시장앞",
+      "address": "서울특별시 중구 신당동 779",
+      "district": "중구",
+      "kind": "노상",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 500,
+        "extraMinutes": 5,
+        "extraFeeWon": 500,
+        "rounding": "exact"
+      },
+      "spaces": 32,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.56867059,
+        "lng": 127.0110039
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000001",
+      "name": "충현",
+      "address": "서울특별시 중구 동호로11나길 47",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 108,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.55218254,
+        "lng": 127.0057006
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000004",
+      "name": "신당사거리",
+      "address": "서울특별시 중구 퇴계로 408",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 300,
+        "extraMinutes": 5,
+        "extraFeeWon": 300,
+        "rounding": "exact"
+      },
+      "spaces": 45,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.56512167,
+        "lng": 127.0170048
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000005",
+      "name": "성곽",
+      "address": "서울특별시 중구 동호로17길 201",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 44,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.55052231,
+        "lng": 127.0048389
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000006",
+      "name": "약수동",
+      "address": "서울특별시 중구 동호로8다길 22",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 88,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.55224094,
+        "lng": 127.0133314
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000008",
+      "name": "필동",
+      "address": "서울특별시 중구 필동로 55",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 47,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.55659948,
+        "lng": 126.9958721
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000009",
+      "name": "다산동",
+      "address": "서울특별시 중구 동호로15길 50",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 85,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.55433289,
+        "lng": 127.0082945
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000010",
+      "name": "청구",
+      "address": "서울특별시 중구 다산로 174",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 300,
+        "extraMinutes": 5,
+        "extraFeeWon": 300,
+        "rounding": "exact"
+      },
+      "spaces": 51,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.55897634,
+        "lng": 127.0134041
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000011",
+      "name": "버티",
+      "address": "서울특별시 중구 동호로17길 270",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 91,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.54907253,
+        "lng": 127.0063049
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000014",
+      "name": "장충",
+      "address": "서울특별시 중구 퇴계로50길 59",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 106,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.5599708,
+        "lng": 127.001327
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000015",
+      "name": "손기정체육공원",
+      "address": "서울특별시 중구 손기정로 101",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 162,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.55592073,
+        "lng": 126.9645377
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000018",
+      "name": "남산동",
+      "address": "서울특별시 중구 퇴계로20길 24",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 300,
+        "extraMinutes": 5,
+        "extraFeeWon": 300,
+        "rounding": "exact"
+      },
+      "spaces": 48,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.55923229,
+        "lng": 126.9855975
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000020",
+      "name": "신당동",
+      "address": "서울특별시 중구 다산로33길 3",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 250,
+        "extraMinutes": 5,
+        "extraFeeWon": 250,
+        "rounding": "exact"
+      },
+      "spaces": 75,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.56210861,
+        "lng": 127.014538
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000023",
+      "name": "묵정공원지하",
+      "address": "서울특별시 중구 퇴계로45길 32-12",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 450,
+        "extraMinutes": 5,
+        "extraFeeWon": 450,
+        "rounding": "exact"
+      },
+      "spaces": 491,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.56368166,
+        "lng": 126.9998022
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000024",
+      "name": "다산아트",
+      "address": "서울특별시 중구 동호로17길 173",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 200,
+        "extraMinutes": 5,
+        "extraFeeWon": 200,
+        "rounding": "exact"
+      },
+      "spaces": 75,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.55163335,
+        "lng": 127.0043894
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    },
+    {
+      "id": "101-2-000025",
+      "name": "황학어린이공원",
+      "address": "서울특별시 중구 다산로48길 33",
+      "district": "중구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 300,
+        "extraMinutes": 5,
+        "extraFeeWon": 300,
+        "rounding": "exact"
+      },
+      "spaces": 113,
+      "referenceDate": "2026-10-08",
+      "coordinates": {
+        "lat": 37.56748267,
+        "lng": 127.0180129
+      },
+      "notes": [],
+      "sourceUrl": "https://www.junggu.seoul.kr/popup/open.jsp?cid=1420044264&custom1=&mode=view&page=4&sf_category1="
+    }
+  ]
+}

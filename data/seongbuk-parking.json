@@ -1,0 +1,450 @@
+{
+  "sources": {
+    "dataset": "https://www.data.go.kr/data/15012896/standard.do",
+    "operator": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+  },
+  "checkedOn": "2026-11-29",
+  "sourceRows": 12,
+  "records": [
+    {
+      "id": "107-2-000002",
+      "name": "경동고",
+      "address": "서울특별시 성북구 보문로29길 49",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 123,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.58660133,
+        "lng": 127.0160317
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    },
+    {
+      "id": "107-2-000005",
+      "name": "동방고개",
+      "address": "서울특별시 성북구 장위로13길 9",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 64,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.61460901,
+        "lng": 127.0409876
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    },
+    {
+      "id": "107-2-000006",
+      "name": "마을공원",
+      "address": "서울특별시 성북구 장위동 270-134",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 98,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.61734643,
+        "lng": 127.0529242
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    },
+    {
+      "id": "107-2-000007",
+      "name": "벤처빌딩",
+      "address": "서울특별시 성북구 화랑로 211",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 56,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.60935675,
+        "lng": 127.0530356
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    },
+    {
+      "id": "107-2-000009",
+      "name": "정릉시장",
+      "address": "서울특별시 성북구 정릉로23길 56",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 18,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.60820115,
+        "lng": 127.0093728
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    },
+    {
+      "id": "107-2-000010",
+      "name": "장위시장2",
+      "address": "서울특별시 성북구 장위로40길 62",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 6,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.61110175,
+        "lng": 127.0524075
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    },
+    {
+      "id": "107-2-000011",
+      "name": "성북동길",
+      "address": "서울특별시 성북구 성북동 237-3",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 26,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.59483642,
+        "lng": 126.9938746
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    },
+    {
+      "id": "107-2-000013",
+      "name": "삼선동",
+      "address": "서울특별시 성북구 삼선교로4길 71",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 133,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.58471902,
+        "lng": 127.007389
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    },
+    {
+      "id": "107-2-000014",
+      "name": "석관동",
+      "address": "서울특별시 성북구 석관동 332-165",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 77,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.6069817,
+        "lng": 127.0600694
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    },
+    {
+      "id": "107-2-000015",
+      "name": "개운산",
+      "address": "서울특별시 성북구 안암동5가 산1-95",
+      "district": "성북구",
+      "kind": "노외",
+      "hours": {
+        "weekday": [
+          0,
+          1440
+        ],
+        "saturday": [
+          0,
+          1440
+        ],
+        "sunday": [
+          0,
+          1440
+        ],
+        "holiday": [
+          0,
+          1440
+        ]
+      },
+      "freeDays": [],
+      "tariff": {
+        "baseMinutes": 5,
+        "baseFeeWon": 150,
+        "extraMinutes": 5,
+        "extraFeeWon": 150,
+        "rounding": "exact",
+        "dailyCapWon": 10000
+      },
+      "spaces": 26,
+      "referenceDate": "2026-10-13",
+      "coordinates": {
+        "lat": 37.59523309,
+        "lng": 127.0261921
+      },
+      "notes": [
+        "관리기관 안내 기준 1일 최대 10,000원입니다."
+      ],
+      "sourceUrl": "https://www.gongdan.go.kr/park/statusAndLocation/selectStatusAndLocation.do"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import type { Fact } from "./parking.ts";
+import { evidenceFields, type Fact } from "./parking.ts";
 
 export function verifySummary(input: unknown, facts: Fact[]) {
   if (!input || typeof input !== "object") return null;
@@ -35,7 +35,7 @@ export async function summarize(apiKey: string, facts: Fact[]) {
               required: ["parkingId", "field"],
               properties: {
                 parkingId: { type: "string" },
-                field: { type: "string", enum: ["estimatedFeeWon", "hours", "spaces"] },
+                field: { type: "string", enum: [...evidenceFields] },
               },
             },
           },
