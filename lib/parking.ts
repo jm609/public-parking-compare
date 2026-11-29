@@ -4,14 +4,20 @@ export type District = typeof districts[number];
 export type DayType = keyof typeof dayLabels;
 export type Hours = [opens: number, closes: number];
 export type Coordinates = { lat: number; lng: number };
+export const nearbyRadiusM = 2000;
 
-export type Conditions = {
-  district: District;
+export type ParkingPreferences = {
   dayType: DayType;
   arrivalTime: string;
   durationMinutes: number;
-  origin?: Coordinates;
+  maxFeeWon?: number;
   sort?: "price" | "distance";
+};
+
+export type Conditions = ParkingPreferences & {
+  district: District;
+  origin?: Coordinates;
+  nearby?: true;
   parkingIds?: [string, string];
 };
 
@@ -57,12 +63,7 @@ export type Candidate = Pick<ParkingLot, "id" | "name" | "address" | "kind" | "s
   tariff: Tariff | null;
 };
 
-export const evidenceFields = ["estimatedFeeWon", "hours", "spaces", "distanceM"] as const;
-export type EvidenceField = typeof evidenceFields[number];
-export type Evidence = { parkingId: string; field: EvidenceField };
-export type Fact = { text: string; evidence: Evidence[] };
-export type Analysis = { mode: "gemini"; fact: Fact } | { mode: "unconfigured" | "unavailable" | "not_needed" };
-export type Comparison = ReturnType<typeof compareParking> & { conditions: Conditions; analysis: Analysis };
+export type Comparison = ReturnType<typeof compareParking> & { conditions: Conditions };
 
 function minutes(clock: string) {
   const [hour, minute] = clock.split(":").map(Number);
@@ -73,8 +74,53 @@ export function formatTime(value: number) {
   return `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
 }
 
+export function currentParkingTime(now = new Date()): Pick<Conditions, "dayType" | "arrivalTime" | "durationMinutes"> {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now);
+  const weekday = parts.find(part => part.type === "weekday")?.value;
+  const hour = Number(parts.find(part => part.type === "hour")?.value);
+  const minute = Number(parts.find(part => part.type === "minute")?.value);
+  const start = hour * 60 + Math.floor(minute / 5) * 5;
+  const dayType: DayType = weekday === "Sat" ? "saturday" : weekday === "Sun" ? "sunday" : "weekday";
+  return { dayType, arrivalTime: formatTime(start), durationMinutes: Math.min(60, 1440 - start) };
+}
+
 export function isDayType(value: unknown): value is DayType {
   return typeof value === "string" && Object.hasOwn(dayLabels, value);
+}
+
+export function isParkingClock(value: unknown): value is string {
+  return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
+export function isParkingDuration(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 1440;
+}
+
+export function isParkingBudget(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+}
+
+export function isParkingSort(value: unknown): value is "distance" | "price" {
+  return value === "distance" || value === "price";
+}
+
+export function parseParkingPreferences(input: unknown): ParkingPreferences | null {
+  if (!input || typeof input !== "object") return null;
+  const { dayType, arrivalTime, durationMinutes, maxFeeWon, sort } = input as Record<string, unknown>;
+  if (!isDayType(dayType) || !isParkingClock(arrivalTime) || !isParkingDuration(durationMinutes)) return null;
+  if (minutes(arrivalTime) + durationMinutes > 1440) return null;
+  const preferences: ParkingPreferences = { dayType, arrivalTime, durationMinutes };
+  if (maxFeeWon !== undefined) {
+    if (!isParkingBudget(maxFeeWon)) return null;
+    preferences.maxFeeWon = maxFeeWon;
+  }
+  if (sort !== undefined) {
+    if (!isParkingSort(sort)) return null;
+    preferences.sort = sort;
+  }
+  return preferences;
 }
 
 export function isDistrict(value: unknown): value is District {
@@ -101,20 +147,20 @@ export function formatDistance(meters: number) {
 
 export function parseConditions(input: unknown): Conditions | null {
   if (!input || typeof input !== "object") return null;
-  const { district, dayType, arrivalTime, durationMinutes, origin, sort, parkingIds } = input as Record<string, unknown>;
-  if (!isDistrict(district) || !isDayType(dayType)) return null;
-  if (typeof arrivalTime !== "string" || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(arrivalTime)) return null;
-  if (typeof durationMinutes !== "number" || !Number.isInteger(durationMinutes) || durationMinutes < 1 || minutes(arrivalTime) + durationMinutes > 1440) return null;
-  const conditions: Conditions = { district, dayType, arrivalTime, durationMinutes };
+  const { district, origin, nearby, parkingIds } = input as Record<string, unknown>;
+  const preferences = parseParkingPreferences(input);
+  if (!isDistrict(district) || !preferences) return null;
+  const conditions: Conditions = { district, ...preferences };
   if (origin !== undefined) {
     const coordinates = readCoordinates(origin);
     if (!coordinates || coordinates.lat < 37 || coordinates.lat > 38 || coordinates.lng < 126 || coordinates.lng > 128) return null;
     conditions.origin = coordinates;
   }
-  if (sort !== undefined) {
-    if (sort !== "price" && (sort !== "distance" || !conditions.origin)) return null;
-    conditions.sort = sort;
+  if (nearby !== undefined) {
+    if (nearby !== true || !conditions.origin) return null;
+    conditions.nearby = true;
   }
+  if (conditions.sort === "distance" && !conditions.origin) return null;
   if (parkingIds !== undefined) {
     if (!Array.isArray(parkingIds) || parkingIds.length !== 2) return null;
     const [first, second] = parkingIds;
@@ -141,9 +187,12 @@ export function compareParking(conditions: Conditions, lots: readonly ParkingLot
   const end = start + conditions.durationMinutes;
   const options: Candidate[] = [];
   const review: { id: string; name: string; reason: string }[] = [];
+  const byDistance = conditions.sort === "distance" || (conditions.nearby === true && conditions.sort !== "price");
 
   for (const lot of lots) {
-    if (lot.district !== conditions.district || lot.closedDays?.includes(conditions.dayType)) continue;
+    if ((!conditions.nearby && lot.district !== conditions.district) || lot.closedDays?.includes(conditions.dayType)) continue;
+    const distanceM = conditions.origin && lot.coordinates ? straightLineMeters(conditions.origin, lot.coordinates) : null;
+    if (conditions.nearby && (distanceM === null || distanceM > nearbyRadiusM)) continue;
     const hours = lot.hours[conditions.dayType];
     if (!hours || hours[1] <= hours[0]) {
       review.push({ id: lot.id, name: lot.name, reason: "운영시간 확인 필요" });
@@ -158,45 +207,30 @@ export function compareParking(conditions: Conditions, lots: readonly ParkingLot
       continue;
     }
 
+    if (conditions.maxFeeWon !== undefined && fee > conditions.maxFeeWon) continue;
+
     const { id, name, address, kind, spaces, referenceDate, notes, coordinates, sourceUrl, coordinateSourceUrl } = lot;
-    const distanceM = conditions.origin && coordinates ? straightLineMeters(conditions.origin, coordinates) : null;
-    if (conditions.sort === "distance" && distanceM === null) {
+    if (byDistance && distanceM === null) {
       review.push({ id, name, reason: "위치 확인 필요 · 요금순 목록에서 이용 정보 확인" });
       continue;
     }
     options.push({ id, name, address, kind, spaces, referenceDate, notes, coordinates, sourceUrl, coordinateSourceUrl, hours, distanceM, estimatedFeeWon: fee, tariff: free ? null : lot.tariff });
   }
 
-  options.sort((a, b) => {
+  const order = (a: Candidate, b: Candidate, distanceFirst: boolean) => {
     const cost = a.estimatedFeeWon - b.estimatedFeeWon;
     const distance = (a.distanceM ?? Number.MAX_SAFE_INTEGER) - (b.distanceM ?? Number.MAX_SAFE_INTEGER);
-    return (conditions.sort === "distance" ? distance || cost : cost || distance) || a.id.localeCompare(b.id);
-  });
+    return (distanceFirst ? distance || cost : cost || distance) || a.id.localeCompare(b.id);
+  };
+  options.sort((a, b) => order(a, b, byDistance));
+  const primary = options[0];
+  const secondary = conditions.nearby && primary
+    ? options.reduce((best, lot) => order(lot, best, !byDistance) < 0 ? lot : best, primary)
+    : undefined;
+  const recommendations = primary && secondary && primary !== secondary ? [primary, secondary] : options.slice(0, 2);
   const candidates = conditions.parkingIds
     ? conditions.parkingIds.flatMap(id => options.filter(option => option.id === id))
-    : options.slice(0, 2);
-  return { candidates, options, matches: options.length, review };
-}
-
-export function comparisonFacts(a: Candidate, b: Candidate): Fact[] {
-  const fact = (field: EvidenceField, text: string): Fact => ({ text, evidence: [a, b].map(({ id }) => ({ parkingId: id, field })) });
-  const facts = [fact("estimatedFeeWon", a.estimatedFeeWon === b.estimatedFeeWon
-    ? "선택한 조건에서 두 주차장의 예상 요금이 같아요."
-    : `${a.estimatedFeeWon < b.estimatedFeeWon ? a.name : b.name} 주차장이 같은 시간 동안 더 저렴해요.`)];
-  if (a.hours[0] === b.hours[0] && a.hours[1] === b.hours[1]) {
-    facts.push(fact("hours", "선택한 요일의 공시 운영시간이 같아요."));
-  } else {
-    const aLength = a.hours[1] - a.hours[0];
-    const bLength = b.hours[1] - b.hours[0];
-    if (aLength !== bLength) {
-      facts.push(fact("hours", `${aLength > bLength ? a.name : b.name} 주차장의 공시 운영시간이 더 길어요.`));
-    }
-  }
-  if (a.spaces !== null && b.spaces !== null && a.spaces !== b.spaces) {
-    facts.push(fact("spaces", `${a.spaces > b.spaces ? a.name : b.name} 주차장의 공시 주차면수가 더 많아요.`));
-  }
-  if (a.distanceM !== null && b.distanceM !== null && a.distanceM !== b.distanceM) {
-    facts.push(fact("distanceM", `${a.distanceM < b.distanceM ? a.name : b.name} 주차장이 목적지에 직선거리로 더 가까워요.`));
-  }
-  return facts;
+    : recommendations;
+  return { candidates, options, matches: options.length, review, closestId: (byDistance ? primary : secondary)?.id,
+    cheapestId: (byDistance ? secondary : primary)?.id };
 }

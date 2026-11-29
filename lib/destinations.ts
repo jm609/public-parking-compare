@@ -1,5 +1,13 @@
 import type { Coordinates, District } from "./parking.ts";
 
+export type DestinationMatch = { name: string; address: string; category?: string; coordinates: Coordinates };
+export const destinationQueryLimit = 80;
+export const businessSource = "https://www.data.go.kr/data/15083033/fileData.do";
+
+export function normalizeDestinationName(name: string) {
+  return name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+}
+
 // Station coordinates from the Seoul Metro public 1–8 line dataset.
 export const stationSource = "https://www.data.go.kr/data/15099316/fileData.do";
 export const destinations: Record<District, { name: string; coordinates: Coordinates }> = {
