@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { dayLabels, districts, example, formatDistance, formatTime, isDistrict, type Candidate, type Comparison, type Conditions, type Coordinates, type District, type Evidence, type EvidenceField } from "../lib/parking.ts";
 import { destinations, stationSource } from "../lib/destinations.ts";
 import type { DistrictSource } from "../lib/snapshot.ts";
@@ -72,12 +72,20 @@ export default function ParkingWorkspace({ initial, sources }: {
   const [activeLot, setActiveLot] = useState<string | null>(null);
   const [selection, setSelection] = useState<string[]>(initial.candidates.map(lot => lot.id));
   const resultHeading = useRef<HTMLHeadingElement>(null);
+  const destinationTrigger = useRef<HTMLButtonElement>(null);
+  const mapPanel = useRef<HTMLDivElement>(null);
   const [arrivalHour, arrivalMinute] = conditions.arrivalTime.split(":");
   const station = destinations[conditions.district];
   const source = sources[result?.conditions.district ?? conditions.district];
   const searchChanged = conditions.origin?.lat !== result?.conditions.origin?.lat
     || conditions.origin?.lng !== result?.conditions.origin?.lng
     || (conditions.sort ?? "price") !== (result?.conditions.sort ?? "price");
+
+  useEffect(() => {
+    if (!picking) return;
+    mapPanel.current?.focus({ preventScroll: true });
+    mapPanel.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [picking]);
 
   async function compare(next: Conditions, { summarize = true } = {}) {
     setPending(true);
@@ -141,6 +149,17 @@ export default function ParkingWorkspace({ initial, sources }: {
     setConditions(current => ({ ...current, origin, sort: origin ? current.sort : undefined }));
     setDestinationName(name);
     setPicking(false);
+  }
+
+  function returnToDestinationControls() {
+    destinationTrigger.current?.focus({ preventScroll: true });
+    destinationTrigger.current?.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+
+  function pickDestination(point: Coordinates) {
+    if (pending) return;
+    setDestination(point, "선택한 지도 위치");
+    returnToDestinationControls();
   }
 
   function selectOnMap(id: string) {
@@ -215,7 +234,8 @@ export default function ParkingWorkspace({ initial, sources }: {
               <div className="destination-controls" aria-label="목적지와 정렬">
                 <span className="destination-label" role="status">{picking ? "지도에서 목적지를 눌러 주세요" : destinationName ? `목적지 · ${destinationName}` : "목적지 선택"}</span>
                 <button className="control" type="button" disabled={pending} onClick={() => setDestination(station.coordinates, station.name)}>{station.name}</button>
-                <button className="control" type="button" aria-pressed={picking} disabled={pending} onClick={() => { setMapOpen(true); setPicking(!picking); }}>지도에서 지정</button>
+                <button className="control" type="button" ref={destinationTrigger} aria-controls={mapOpen ? "destination-map" : undefined} aria-pressed={picking}
+                  disabled={pending} onClick={() => { setMapOpen(true); setPicking(!picking); }}>지도에서 지정</button>
                 {conditions.origin && <button className="control" type="button" disabled={pending} onClick={() => setDestination(undefined, "")}>목적지 지우기</button>}
                 <label className="sort-choice"><span className="sr-only">정렬 방식</span><select value={conditions.sort ?? "price"} disabled={pending} onChange={event => setConditions(current => ({ ...current, sort: event.target.value === "distance" ? "distance" : "price" }))}>
                   <option value="price">요금순</option><option value="distance" disabled={!conditions.origin}>거리순</option>
@@ -274,8 +294,19 @@ export default function ParkingWorkspace({ initial, sources }: {
               <button className="control" type="button" aria-expanded={mapOpen} onClick={() => { setMapOpen(!mapOpen); setPicking(false); }}>{mapOpen ? "지도 닫기" : "지도 보기"}</button>
             </div>
             <div className="explorer-layout" data-map={mapOpen}>
-              {mapOpen && <ParkingMap center={station.coordinates} options={result?.options ?? noOptions} origin={conditions.origin} activeId={activeLot} picking={picking}
-                onSelect={selectOnMap} onPick={point => setDestination(point, "선택한 지도 위치")} />}
+              {mapOpen && (
+                <div className="map-panel" id="destination-map" ref={mapPanel} tabIndex={-1} role="group"
+                  aria-label={picking ? "목적지 지정" : "주차장 지도"} aria-describedby={picking ? "map-pick-help" : undefined}>
+                  {picking && (
+                    <div className="map-picker-controls">
+                      <p id="map-pick-help">지도에서 목적지로 삼을 지점을 눌러 주세요.</p>
+                      <button className="control" type="button" onClick={() => { setPicking(false); returnToDestinationControls(); }}>지정 취소</button>
+                    </div>
+                  )}
+                  <ParkingMap center={station.coordinates} options={result?.options ?? noOptions} origin={conditions.origin} activeId={activeLot} picking={picking}
+                    onSelect={selectOnMap} onPick={pickDestination} />
+                </div>
+              )}
               {result && result.options.length > 0 && <div className="option-panel">
                 <ol className="parking-options" aria-label="검색된 공영주차장">
                   {result.options.map(lot => <li key={lot.id} id={`parking-option-${lot.id}`} data-active={activeLot === lot.id}>

@@ -63,8 +63,9 @@ export default function ParkingMap({ center, options, origin, activeId, picking,
     markers.current.clear();
     const bounds = L.latLngBounds([]);
     for (const lot of options) {
-      if (!lot.coordinates) continue;
-      bounds.extend(lot.coordinates);
+      const { coordinates } = lot;
+      if (!coordinates) continue;
+      bounds.extend(coordinates);
       const accessibleName = `${lot.name} 주차장`;
       const label = document.createElement("button");
       label.type = "button";
@@ -72,13 +73,16 @@ export default function ParkingMap({ center, options, origin, activeId, picking,
       label.textContent = "P";
       const tooltip = document.createElement("span");
       tooltip.textContent = accessibleName;
-      const marker = L.marker(lot.coordinates, {
+      const marker = L.marker(coordinates, {
         title: accessibleName,
         alt: accessibleName,
         keyboard: false,
         icon: L.divIcon({ className: "parking-pin", html: label, iconSize: [32, 32], iconAnchor: [16, 16] }),
       }).bindTooltip(tooltip).addTo(group);
-      marker.on("click", () => handlers.current.onSelect(lot.id));
+      marker.on("click", () => {
+        if (handlers.current.picking) handlers.current.onPick(coordinates);
+        else handlers.current.onSelect(lot.id);
+      });
       markers.current.set(lot.id, marker);
     }
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 16, animate: false });
