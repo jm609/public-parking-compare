@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   }
   const result: Comparison = { ...comparison, conditions, analysis: { mode: "not_needed" } };
   const [a, b] = result.candidates;
-  if (!a || !b) return Response.json(result);
+  if (!a || !b || new URL(request.url).searchParams.get("summary") === "off") return Response.json(result);
 
   const key = process.env.GEMINI_API_KEY?.trim();
   result.analysis = { mode: key ? "unavailable" : "unconfigured" };

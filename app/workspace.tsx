@@ -79,14 +79,16 @@ export default function ParkingWorkspace({ initial, sources }: {
     || conditions.origin?.lng !== result?.conditions.origin?.lng
     || (conditions.sort ?? "price") !== (result?.conditions.sort ?? "price");
 
-  async function compare(next: Conditions) {
+  async function compare(next: Conditions, { summarize = true } = {}) {
     setPending(true);
     setError("");
     setSelected(null);
-    resultHeading.current?.focus({ preventScroll: true });
-    resultHeading.current?.scrollIntoView({ block: "start" });
+    if (summarize) {
+      resultHeading.current?.focus({ preventScroll: true });
+      resultHeading.current?.scrollIntoView({ block: "start" });
+    }
     try {
-      const response = await fetch("/api/compare", {
+      const response = await fetch(summarize ? "/api/compare" : "/api/compare?summary=off", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(next),
@@ -123,14 +125,15 @@ export default function ParkingWorkspace({ initial, sources }: {
   }
 
   function changeDistrict(value: string) {
-    if (!isDistrict(value)) return;
+    if (!isDistrict(value) || value === conditions.district || pending) return;
+    const { dayType, arrivalTime, durationMinutes } = result?.conditions ?? initial.conditions;
     setConditions(current => ({ ...current, district: value, origin: undefined, sort: undefined }));
     setDestinationName("");
     setPicking(false);
     setResult(null);
     setSelection([]);
     setActiveLot(null);
-    setError("");
+    void compare({ district: value, dayType, arrivalTime, durationMinutes }, { summarize: false });
   }
 
   function setDestination(origin: Coordinates | undefined, name: string) {

@@ -101,13 +101,21 @@ test("validates Gemini facts against both server-calculated evidence references"
 test("returns public-data comparisons without Gemini and rejects malformed input", async () => {
   const savedKey = process.env.GEMINI_API_KEY;
   delete process.env.GEMINI_API_KEY;
-  const request = (body: unknown) => new Request("http://localhost/api/compare", { method: "POST", body: JSON.stringify(body) });
+  const request = (body: unknown, query = "") => new Request(`http://localhost/api/compare${query}`, { method: "POST", body: JSON.stringify(body) });
   try {
     const response = await POST(request(example));
     assert.equal(response.status, 200);
     const result = await response.json();
     assert.equal(result.candidates.length, 2);
     assert.equal(result.analysis.mode, "unconfigured");
+    for (const district of districts.slice(1)) {
+      const refreshed = await POST(request({ ...example, district }, "?summary=off"));
+      assert.equal(refreshed.status, 200);
+      const area = await refreshed.json();
+      assert.equal(area.analysis.mode, "not_needed");
+      assert(area.options.length >= 2);
+      assert(area.options.every((lot: ParkingLot) => lot.address.startsWith(`서울특별시 ${district} `)));
+    }
     const noResult = await POST(request({ ...example, durationMinutes: 1 }));
     assert.equal((await noResult.json()).analysis.mode, "not_needed");
     assert.equal((await POST(request({ ...example, arrivalTime: "90:00" }))).status, 400);
